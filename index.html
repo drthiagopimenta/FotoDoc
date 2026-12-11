@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FotoDoc">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+<title>FotoDoc</title>
+</head>
+<body>
+<header>
+  <h1>FotoDoc <small>captura</small></h1>
+  <button id="btnInfo" class="ghost" type="button">Aparelho</button>
+</header>
+
+<section id="setup" class="panel">
+  <label for="caseCode">Código do caso</label>
+  <input id="caseCode" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex.: CASO123">
+  <p class="aviso">Use só um código. Nunca escreva nome, CPF ou qualquer dado do paciente.</p>
+</section>
+
+<nav id="views" aria-label="Incidência"></nav>
+
+<main id="stage">
+  <video id="video" playsinline muted autoplay></video>
+  <svg id="overlay" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="camMsg">Toque em <b>Abrir câmera</b> para começar.</div>
+</main>
+
+<div id="controls">
+  <button id="btnStart" type="button">Abrir câmera</button>
+  <button id="btnShot" type="button" class="shot" disabled aria-label="Fotografar"></button>
+  <button id="btnFlip" type="button" class="ghost" disabled>Trocar câmera</button>
+</div>
+<label class="linha"><input type="checkbox" id="chkLine" checked> Mostrar linha de referência</label>
+
+<p id="ultima" class="status"></p>
+<p id="avisoInstalar" class="aviso" hidden>Instale o app na Tela de Início antes de usar de verdade. Aberto pelo Safari, o iPhone pode apagar as fotos salvas depois de alguns dias sem uso.</p>
+
+<section id="casos" class="panel">
+  <h2>Casos salvos neste aparelho</h2>
+  <ul id="caseList"><li class="vazio">Nenhuma foto salva ainda.</li></ul>
+  <p id="espaco" class="aviso"></p>
+  <p class="aviso">As fotos ficam só dentro do app, neste iPhone. Não salve em Fotos se o iCloud Fotos estiver ligado.</p>
+</section>
+
+<dialog id="caseDlg">
+  <h2 id="caseTitle"></h2>
+  <ul id="photoList"></ul>
+  <div class="acoes">
+    <button id="btnZip" type="button">Preparar .zip</button>
+    <button id="btnShare" type="button" hidden>Compartilhar .zip</button>
+    <a id="lnkZip" class="btnlink" hidden>Baixar .zip</a>
+    <button id="btnDelCase" type="button" class="perigo">Apagar caso</button>
+    <button id="btnClose" type="button" class="ghost">Fechar</button>
+  </div>
+</dialog>
+
+
+<dialog id="infoDlg">
+  <form method="dialog">
+    <h2>Identificação do aparelho</h2>
+    <label for="devName">Nome do aparelho (você escreve uma vez)</label>
+    <input id="devName" maxlength="40" placeholder="ex.: iPhone 14 consultório">
+    <p class="aviso">O Safari não informa o modelo exato do celular. Por isso este campo é manual.</p>
+    <pre id="devAuto"></pre>
+    <button type="submit">Salvar e fechar</button>
+  </form>
+</dialog>
+
+<canvas id="canvas" hidden></canvas>
+<script src="app.js"></script>
+</body>
+</html>
