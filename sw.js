@@ -1,7 +1,7 @@
 /* Service worker do FotoDoc: guarda só os arquivos do próprio app para
    abrir sem internet. Não guarda fotos e não envia nada para fora.
    Ao publicar uma versão nova, troque o número em CACHE (v2 -> v3). */
-const CACHE = 'fotodoc-v2';
+const CACHE = 'fotodoc-v3';
 const ARQUIVOS = ['./', './index.html', './styles.css', './app.js', './manifest.json',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
