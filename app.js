@@ -341,7 +341,7 @@ if (typeof document !== 'undefined') (function () {
     $('btnShare').hidden = !(navigator.canShare && navigator.canShare({ files: [zipFile] }));
   };
   $('btnShare').onclick = () => {
-    if (zipFile) navigator.share({ files: [zipFile], title: zipFile.name }).catch(() => {});
+    if (zipFile) navigator.share({ files: [zipFile] }).catch(() => {});
   };
 
   listarCasos().catch(() => { $('espaco').textContent = 'Este navegador não permite salvar fotos no aparelho.'; });
